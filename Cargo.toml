@@ -1,0 +1,15 @@
+[package]
+name = "robo_bool_engine"
+version = "1.1.0"
+edition = "2021"
+description = "Motore di robo boolean: unione, sottrazione, intersezione e divisione di mesh (manifold-rust), in un processo separato da SketchUp"
+license = "Apache-2.0"
+
+[dependencies]
+manifold-rust = { version = "0.18", features = ["parallel"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
